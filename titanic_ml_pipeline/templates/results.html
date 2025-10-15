@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Titanic Predictions</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #004e92, #000428);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+      color: #ffdd57;
+    }
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: rgba(255,255,255,0.1);
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    th {
+      background-color: rgba(255,255,255,0.2);
+      color: #ffdd57;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    tr:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+    .survived {
+      color: #7CFC00;
+      font-weight: bold;
+    }
+    .notsurvived {
+      color: #FF6347;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚢 Titanic Passenger Survival Predictions</h1>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Sex</th>
+      <th>Status</th>
+    </tr>
+    {% for row in results %}
+    <tr>
+      <td>{{ row.Name }}</td>
+      <td>{{ row.Sex }}</td>
+      <td class="{{ 'survived' if row.Status == 'Survived' else 'notsurvived' }}">
+        {{ row.Status }}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
